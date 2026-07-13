@@ -258,13 +258,13 @@ export default function ProductsDirectoryPage() {
                         </span>
                       </td>
                       <td className="px-6 py-4 text-right">
-                        <button
-                          onClick={() => alert(`Details feature is planned for Day 3. Brand: ${product.brand}, IMEI1: ${product.imei1}`)}
+                        <Link
+                          href={`/dashboard/products/${product._id}`}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition duration-200 text-xs font-semibold"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Details
-                        </button>
+                        </Link>
                       </td>
                     </tr>
                   ))}
@@ -318,13 +318,13 @@ export default function ProductsDirectoryPage() {
                       {product.imei2 && <div>IMEI2: {product.imei2}</div>}
                     </div>
 
-                    <button
-                      onClick={() => alert(`Details feature is planned for Day 3. Brand: ${product.brand}, IMEI1: ${product.imei1}`)}
+                    <Link
+                      href={`/dashboard/products/${product._id}`}
                       className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition duration-200 text-xs font-semibold"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       Details
-                    </button>
+                    </Link>
                   </div>
                 </div>
               ))}
