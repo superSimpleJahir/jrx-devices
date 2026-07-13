@@ -78,10 +78,17 @@ export async function GET(req, { params }) {
       }
     }
 
+    let resultProduct = product.toObject();
+    let resultSaleInfo = saleInfo;
+
+    if (user.role === 'sales-staff') {
+      delete resultProduct.costPrice;
+    }
+
     return NextResponse.json({
       success: true,
-      product,
-      saleInfo,
+      product: resultProduct,
+      saleInfo: resultSaleInfo,
     });
   } catch (error) {
     console.error('GET Single Product API Error:', error);

@@ -32,6 +32,13 @@ export async function DELETE(req, { params }) {
       );
     }
 
+    if (user.role === 'sales-staff') {
+      return NextResponse.json(
+        { error: 'Forbidden: Access denied' },
+        { status: 403 }
+      );
+    }
+
     await dbConnect();
 
     // Await params as per Next.js 16 requirements

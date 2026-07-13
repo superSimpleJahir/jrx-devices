@@ -32,6 +32,13 @@ export async function GET(req) {
       );
     }
 
+    if (user.role === 'sales-staff') {
+      return NextResponse.json(
+        { error: 'Forbidden: Access denied' },
+        { status: 403 }
+      );
+    }
+
     await dbConnect();
 
     // Retrieve all expenses sorted by expense date descending, then newest created first
@@ -58,6 +65,13 @@ export async function POST(req) {
       return NextResponse.json(
         { error: 'Unauthorized: Access denied' },
         { status: 401 }
+      );
+    }
+
+    if (user.role === 'sales-staff') {
+      return NextResponse.json(
+        { error: 'Forbidden: Access denied' },
+        { status: 403 }
       );
     }
 

@@ -57,7 +57,15 @@ export async function GET(req) {
     }
 
     // Retrieve products sorted by newest first
-    const products = await Product.find(query).sort({ createdAt: -1 });
+    let products = await Product.find(query).sort({ createdAt: -1 });
+
+    if (user.role === 'sales-staff') {
+      products = products.map(p => {
+        const productObj = p.toObject();
+        delete productObj.costPrice;
+        return productObj;
+      });
+    }
 
     return NextResponse.json({
       success: true,
