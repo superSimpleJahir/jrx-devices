@@ -21,7 +21,7 @@ export default function DashboardLayoutClient({ children, user }) {
 
   const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
-    { name: 'Inventory', icon: Smartphone, path: '/dashboard/inventory' },
+    { name: 'Inventory', icon: Smartphone, path: '/dashboard/products' },
     { name: 'Sales Manager', icon: Receipt, path: '/dashboard/sales' },
     { name: 'Expense Tracker', icon: TrendingDown, path: '/dashboard/expenses' },
   ];
