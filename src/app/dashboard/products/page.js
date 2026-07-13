@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { useUser } from '../DashboardLayoutClient';
 import { 
   Search, 
   Plus, 
@@ -16,6 +17,8 @@ import {
 } from 'lucide-react';
 
 export default function ProductsDirectoryPage() {
+  const user = useUser();
+  const isStaff = user?.role === 'sales-staff';
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -208,7 +211,7 @@ export default function ProductsDirectoryPage() {
                     <th className="px-6 py-4">Brand / Model</th>
                     <th className="px-6 py-4">Specs (RAM/ROM/Color)</th>
                     <th className="px-6 py-4">IMEI 1 & 2</th>
-                    <th className="px-6 py-4">Cost Price</th>
+                    {!isStaff && <th className="px-6 py-4">Cost Price</th>}
                     <th className="px-6 py-4">Selling Price</th>
                     <th className="px-6 py-4">Status</th>
                     <th className="px-6 py-4 text-right">Actions</th>
@@ -239,9 +242,11 @@ export default function ProductsDirectoryPage() {
                           <div className="text-zinc-500"><span className="text-zinc-500">IMEI2:</span> {product.imei2}</div>
                         )}
                       </td>
-                      <td className="px-6 py-4 font-medium text-zinc-400">
-                        ৳{product.costPrice.toLocaleString('en-IN')}
-                      </td>
+                      {!isStaff && (
+                        <td className="px-6 py-4 font-medium text-zinc-400">
+                          ৳{product.costPrice?.toLocaleString('en-IN')}
+                        </td>
+                      )}
                       <td className="px-6 py-4 font-semibold text-white">
                         ৳{product.sellingPrice.toLocaleString('en-IN')}
                       </td>
@@ -302,14 +307,23 @@ export default function ProductsDirectoryPage() {
                       <p className="text-zinc-500">Supplier</p>
                       <p className="text-zinc-300 font-medium truncate">{product.supplier}</p>
                     </div>
-                    <div>
-                      <p className="text-zinc-500">Cost Price</p>
-                      <p className="text-zinc-400 font-medium">৳{product.costPrice.toLocaleString('en-IN')}</p>
-                    </div>
-                    <div>
-                      <p className="text-zinc-500">Selling Price</p>
-                      <p className="text-white font-semibold">৳{product.sellingPrice.toLocaleString('en-IN')}</p>
-                    </div>
+                    {!isStaff ? (
+                      <>
+                        <div>
+                          <p className="text-zinc-500">Cost Price</p>
+                          <p className="text-zinc-400 font-medium">৳{product.costPrice?.toLocaleString('en-IN')}</p>
+                        </div>
+                        <div>
+                          <p className="text-zinc-500">Selling Price</p>
+                          <p className="text-white font-semibold">৳{product.sellingPrice.toLocaleString('en-IN')}</p>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="col-span-2">
+                        <p className="text-zinc-500">Selling Price</p>
+                        <p className="text-white font-semibold">৳{product.sellingPrice.toLocaleString('en-IN')}</p>
+                      </div>
+                    )}
                   </div>
 
                   <div className="border-t border-zinc-800/80 pt-3 flex items-center justify-between gap-4">
