@@ -2,6 +2,7 @@
 
 import { use, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useUser } from '../../DashboardLayoutClient';
 import { 
   ArrowLeft, 
   Smartphone, 
@@ -20,6 +21,8 @@ import {
 
 export default function ProductDetailPage({ params }) {
   const { id } = use(params);
+  const user = useUser();
+  const isStaff = user?.role === 'sales-staff';
   const [product, setProduct] = useState(null);
   const [saleInfo, setSaleInfo] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -250,18 +253,29 @@ export default function ProductDetailPage({ params }) {
             </div>
 
             <div className="col-span-2 border-t border-zinc-900 pt-4 grid grid-cols-2 gap-4">
-              <div>
-                <span className="text-xs text-zinc-500 block mb-1">ক্রয় মূল্য (Cost Price)</span>
-                <span className="text-lg font-bold text-zinc-300 flex items-center">
-                  ৳{product.costPrice.toLocaleString('en-IN')}
-                </span>
-              </div>
-              <div>
-                <span className="text-xs text-zinc-500 block mb-1">সম্ভাব্য বিক্রয় মূল্য (Expected Selling)</span>
-                <span className="text-lg font-bold text-white flex items-center">
-                  ৳{product.sellingPrice.toLocaleString('en-IN')}
-                </span>
-              </div>
+              {!isStaff ? (
+                <>
+                  <div>
+                    <span className="text-xs text-zinc-500 block mb-1">ক্রয় মূল্য (Cost Price)</span>
+                    <span className="text-lg font-bold text-zinc-300 flex items-center">
+                      ৳{product.costPrice?.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-xs text-zinc-500 block mb-1">সম্ভাব্য বিক্রয় মূল্য (Expected Selling)</span>
+                    <span className="text-lg font-bold text-white flex items-center">
+                      ৳{product.sellingPrice?.toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                </>
+              ) : (
+                <div className="col-span-2">
+                  <span className="text-xs text-zinc-500 block mb-1">সম্ভাব্য বিক্রয় মূল্য (Expected Selling)</span>
+                  <span className="text-lg font-bold text-white flex items-center">
+                    ৳{product.sellingPrice?.toLocaleString('en-IN')}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -328,12 +342,14 @@ export default function ProductDetailPage({ params }) {
                       ৳{saleInfo.actualSalePrice.toLocaleString('en-IN')}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-xs text-zinc-500">লাভ (Profit):</span>
-                    <span className="font-bold text-emerald-400 text-xs">
-                      ৳{(saleInfo.actualSalePrice - product.costPrice).toLocaleString('en-IN')}
-                    </span>
-                  </div>
+                  {!isStaff && (
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-xs text-zinc-500">লাভ (Profit):</span>
+                      <span className="font-bold text-emerald-400 text-xs">
+                        ৳{(saleInfo.actualSalePrice - product.costPrice).toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             ) : (
