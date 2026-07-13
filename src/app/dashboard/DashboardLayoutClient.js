@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, createContext, useContext, useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { 
@@ -14,10 +14,25 @@ import {
   User as UserIcon
 } from 'lucide-react';
 
+export const UserContext = createContext(null);
+
+export function useUser() {
+  return useContext(UserContext);
+}
+
 export default function DashboardLayoutClient({ children, user }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+
+  // Guard: Redirect sales-staff away from dashboard & expenses
+  useEffect(() => {
+    if (user && user.role === 'sales-staff') {
+      if (pathname === '/dashboard' || pathname === '/dashboard/expenses') {
+        router.replace('/dashboard/products');
+      }
+    }
+  }, [user, pathname, router]);
 
   const menuItems = [
     { name: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
@@ -25,6 +40,13 @@ export default function DashboardLayoutClient({ children, user }) {
     { name: 'Sales Manager', icon: Receipt, path: '/dashboard/sales' },
     { name: 'Expense Tracker', icon: TrendingDown, path: '/dashboard/expenses' },
   ];
+
+  const allowedMenuItems = menuItems.filter((item) => {
+    if (user && user.role === 'sales-staff') {
+      return item.path !== '/dashboard' && item.path !== '/dashboard/expenses';
+    }
+    return true;
+  });
 
   const handleLogout = async () => {
     try {
@@ -65,7 +87,7 @@ export default function DashboardLayoutClient({ children, user }) {
 
       {/* Navigation items */}
       <nav className="flex-1 space-y-1 px-4 py-2">
-        {menuItems.map((item) => {
+        {allowedMenuItems.map((item) => {
           const isActive = pathname === item.path;
           const Icon = item.icon;
           return (
@@ -100,64 +122,66 @@ export default function DashboardLayoutClient({ children, user }) {
   );
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex">
-      {/* Desktop Sidebar (persistent) */}
-      <aside className="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 z-30">
-        <SidebarContent />
-      </aside>
+    <UserContext.Provider value={user}>
+      <div className="min-h-screen bg-zinc-950 text-zinc-100 flex">
+        {/* Desktop Sidebar (persistent) */}
+        <aside className="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 z-30">
+          <SidebarContent />
+        </aside>
 
-      {/* Mobile Sidebar Drawer */}
-      {sidebarOpen && (
-        <div className="md:hidden fixed inset-0 z-50 flex">
-          {/* Mobile Overlay */}
-          <div 
-            onClick={() => setSidebarOpen(false)} 
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
-          />
-          
-          {/* Mobile Drawer panel */}
-          <div className="relative flex flex-col w-64 max-w-xs h-full z-10 animate-slide-in">
-            {/* Close button inside sidebar */}
+        {/* Mobile Sidebar Drawer */}
+        {sidebarOpen && (
+          <div className="md:hidden fixed inset-0 z-50 flex">
+            {/* Mobile Overlay */}
+            <div 
+              onClick={() => setSidebarOpen(false)} 
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
+            />
+            
+            {/* Mobile Drawer panel */}
+            <div className="relative flex flex-col w-64 max-w-xs h-full z-10 animate-slide-in">
+              {/* Close button inside sidebar */}
+              <button
+                onClick={() => setSidebarOpen(false)}
+                className="absolute top-4 right-4 text-zinc-400 hover:text-white p-1 rounded-md border border-zinc-800 bg-zinc-900"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <SidebarContent />
+            </div>
+          </div>
+        )}
+
+        {/* Main content wrapper */}
+        <div className="flex-1 flex flex-col min-w-0 md:pl-64">
+          {/* Top Navbar */}
+          <header className="h-16 flex items-center justify-between px-6 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md sticky top-0 z-20">
             <button
-              onClick={() => setSidebarOpen(false)}
-              className="absolute top-4 right-4 text-zinc-400 hover:text-white p-1 rounded-md border border-zinc-800 bg-zinc-900"
+               onClick={() => setSidebarOpen(true)}
+              className="md:hidden p-2 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 focus:outline-none"
             >
-              <X className="h-5 w-5" />
+              <Menu className="h-6 w-6" />
             </button>
-            <SidebarContent />
-          </div>
+            
+            <div className="hidden md:block">
+              <h2 className="text-lg font-bold text-zinc-100 uppercase tracking-wide">
+                {pathname === '/dashboard' ? 'Overview' : pathname.split('/').pop()}
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 capitalize">
+                {user.role}
+              </span>
+            </div>
+          </header>
+
+          {/* Content body */}
+          <main className="flex-1 p-6 overflow-y-auto">
+            {children}
+          </main>
         </div>
-      )}
-
-      {/* Main content wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 md:pl-64">
-        {/* Top Navbar */}
-        <header className="h-16 flex items-center justify-between px-6 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md sticky top-0 z-20">
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="md:hidden p-2 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 focus:outline-none"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
-          
-          <div className="hidden md:block">
-            <h2 className="text-lg font-bold text-zinc-100 uppercase tracking-wide">
-              {pathname === '/dashboard' ? 'Overview' : pathname.split('/').pop()}
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 capitalize">
-              {user.role}
-            </span>
-          </div>
-        </header>
-
-        {/* Content body */}
-        <main className="flex-1 p-6 overflow-y-auto">
-          {children}
-        </main>
       </div>
-    </div>
+    </UserContext.Provider>
   );
 }
