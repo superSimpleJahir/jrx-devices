@@ -219,7 +219,7 @@ export default function ExpensesPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         
         {/* Left Column: Form */}
-        <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-4">
+        <div className="p-4 sm:p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-4">
           <h2 className="text-base font-bold text-white flex items-center gap-2 border-b border-zinc-900 pb-3">
             <Plus className="h-5 w-5 text-indigo-400" />
             নতুন খরচ যুক্ত করুন
@@ -235,7 +235,7 @@ export default function ExpensesPage() {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="যেমন: দোকান ভাড়া - জুলাই ২০২৬"
                 required
-                className="w-full px-3 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/40 text-white placeholder:text-zinc-650 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-sm"
+                className="w-full px-3 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/40 text-white placeholder:text-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-sm"
               />
             </div>
 
@@ -267,7 +267,7 @@ export default function ExpensesPage() {
                   placeholder="যেমন: ৫০০০"
                   required
                   min="1"
-                  className="w-full px-3 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/40 text-white placeholder:text-zinc-650 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-sm"
+                  className="w-full px-3 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/40 text-white placeholder:text-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-sm"
                 />
               </div>
             </div>
@@ -292,7 +292,7 @@ export default function ExpensesPage() {
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="অতিরিক্ত কোনো তথ্য থাকলে লিখুন..."
                 rows="3"
-                className="w-full px-3 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/40 text-white placeholder:text-zinc-650 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-sm resize-none"
+                className="w-full px-3 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/40 text-white placeholder:text-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-sm resize-none"
               />
             </div>
 
@@ -300,7 +300,7 @@ export default function ExpensesPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-rose-600 to-indigo-650 hover:from-rose-550 hover:to-indigo-550 disabled:from-zinc-850 disabled:to-zinc-850 disabled:text-zinc-550 text-white font-bold text-sm shadow-md hover:shadow-indigo-500/10 transition duration-200 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 disabled:from-zinc-800 disabled:to-zinc-800 disabled:text-zinc-400 text-white font-bold text-sm shadow-md hover:shadow-indigo-500/10 transition duration-200 cursor-pointer flex items-center justify-center gap-2"
             >
               {submitting ? (
                 <>
@@ -370,7 +370,7 @@ export default function ExpensesPage() {
                 <div className="inline-block p-4 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-600 mb-4">
                   <TrendingDown className="h-10 w-10" />
                 </div>
-                <h3 className="text-base font-bold text-zinc-350 mb-1">কোনো খরচের রেকর্ড পাওয়া যায়নি</h3>
+                <h3 className="text-base font-bold text-zinc-300 mb-1">কোনো খরচের রেকর্ড পাওয়া যায়নি</h3>
                 <p className="text-xs text-zinc-500 max-w-sm mx-auto">
                   সার্চ ফিল্টার রিসেট করে দেখুন অথবা বাম পাশের ফর্ম থেকে নতুন খরচের এন্ট্রি সাবমিট করুন।
                 </p>
@@ -378,7 +378,7 @@ export default function ExpensesPage() {
             ) : (
               <>
                 {/* Desktop View Table */}
-                <div className="hidden sm:block overflow-x-auto">
+                <div className="hidden xl:block overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm text-zinc-300">
                     <thead className="bg-zinc-900/60 border-b border-zinc-800 text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                       <tr>
@@ -433,7 +433,7 @@ export default function ExpensesPage() {
                 </div>
 
                 {/* Mobile Card List */}
-                <div className="block sm:hidden divide-y divide-zinc-800 bg-transparent">
+                <div className="block xl:hidden divide-y divide-zinc-800 bg-transparent">
                   {filteredExpenses.map((item) => (
                     <div key={item._id} className="p-4 space-y-3 hover:bg-zinc-900/20">
                       <div className="flex justify-between items-start gap-4">
@@ -465,7 +465,7 @@ export default function ExpensesPage() {
                           </span>
                           <button
                             onClick={() => handleDelete(item._id, item.title)}
-                            className="p-1.5 rounded-lg border border-zinc-850 bg-zinc-900 text-zinc-500 hover:text-rose-400 hover:bg-rose-950/20 transition"
+                            className="p-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-500 hover:text-rose-400 hover:bg-rose-950/20 transition"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

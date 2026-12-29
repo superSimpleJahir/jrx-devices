@@ -186,7 +186,7 @@ export default function ProductsDirectoryPage() {
                 <div className="w-full md:w-1/4 h-5 bg-zinc-800 rounded" />
                 <div className="w-full md:w-1/4 h-5 bg-zinc-800 rounded" />
                 <div className="w-full md:w-1/6 h-5 bg-zinc-800 rounded" />
-                <div className="w-full md:w-1/8 h-8 bg-zinc-850 rounded-lg" />
+                <div className="w-full md:w-1/8 h-8 bg-zinc-800 rounded-lg" />
               </div>
             ))}
           </div>
@@ -204,7 +204,7 @@ export default function ProductsDirectoryPage() {
         ) : (
           <>
             {/* Desktop Table View */}
-            <div className="hidden md:block overflow-x-auto">
+            <div className="hidden xl:block overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm text-zinc-300">
                 <thead className="bg-zinc-900/60 border-b border-zinc-800 text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                   <tr>
@@ -278,18 +278,18 @@ export default function ProductsDirectoryPage() {
             </div>
 
             {/* Mobile Card View */}
-            <div className="block md:hidden p-4 space-y-4">
+            <div className="grid xl:hidden grid-cols-1 md:grid-cols-2 gap-4 p-3 sm:p-4">
               {products.map((product) => (
                 <div 
                   key={product._id} 
                   className="p-4 rounded-xl border border-zinc-800 bg-zinc-900/20 space-y-4 hover:border-zinc-700 transition duration-200"
                 >
-                  <div className="flex justify-between items-start">
+                  <div className="flex justify-between items-start gap-3">
                     <div>
                       <div className="font-semibold text-white">{product.brand}</div>
                       <div className="text-xs text-zinc-500">{product.model}</div>
                     </div>
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${
+                    <span className={`inline-flex shrink-0 items-center px-2 py-0.5 rounded-full text-xs font-semibold border ${
                       product.status === 'In Stock'
                         ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
                         : 'bg-red-500/10 border-red-500/20 text-red-400'
@@ -305,7 +305,7 @@ export default function ProductsDirectoryPage() {
                     </div>
                     <div>
                       <p className="text-zinc-500">Supplier</p>
-                      <p className="text-zinc-300 font-medium truncate">{product.supplier}</p>
+                      <p className="text-zinc-300 font-medium break-words">{product.supplier}</p>
                     </div>
                     {!isStaff ? (
                       <>
@@ -326,15 +326,15 @@ export default function ProductsDirectoryPage() {
                     )}
                   </div>
 
-                  <div className="border-t border-zinc-800/80 pt-3 flex items-center justify-between gap-4">
-                    <div className="font-mono text-[10px] text-zinc-500 space-y-0.5">
+                  <div className="border-t border-zinc-800/80 pt-3 flex items-center justify-between gap-3">
+                    <div className="min-w-0 font-mono text-[10px] text-zinc-500 space-y-0.5">
                       <div>IMEI1: {product.imei1}</div>
                       {product.imei2 && <div>IMEI2: {product.imei2}</div>}
                     </div>
 
                     <Link
                       href={`/dashboard/products/${product._id}`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition duration-200 text-xs font-semibold"
+                      className="inline-flex shrink-0 items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition duration-200 text-xs font-semibold"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       Details

@@ -84,7 +84,7 @@ export default function SalesPage() {
 
         <Link
           href="/dashboard/sales/new"
-          className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg hover:shadow-indigo-550/10 transition duration-200 shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg hover:shadow-indigo-500/10 transition duration-200 shrink-0 cursor-pointer"
         >
           <Plus className="h-4.5 w-4.5" />
           <span>নতুন বিক্রয় (New Sale)</span>
@@ -92,15 +92,15 @@ export default function SalesPage() {
       </div>
 
       {/* Analytics Summary Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Stat 1: Total Revenue */}
         <div className="p-5 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl flex items-center gap-4">
           <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
             <DollarSign className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-[10px] text-zinc-550 font-bold uppercase tracking-wider">সর্বমোট বিক্রয়মূল্য (Revenue)</p>
-            <p className="text-xl font-black text-emerald-450">৳{totalSalesRevenue.toLocaleString('en-IN')}</p>
+            <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">সর্বমোট বিক্রয়মূল্য (Revenue)</p>
+            <p className="text-xl font-black text-emerald-400">৳{totalSalesRevenue.toLocaleString('en-IN')}</p>
           </div>
         </div>
 
@@ -110,8 +110,8 @@ export default function SalesPage() {
             <Smartphone className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-[10px] text-zinc-550 font-bold uppercase tracking-wider">মোট ফোন বিক্রি হয়েছে (Phones Sold)</p>
-            <p className="text-xl font-black text-indigo-405">{totalItemsSold} টি</p>
+            <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">মোট ফোন বিক্রি হয়েছে (Phones Sold)</p>
+            <p className="text-xl font-black text-indigo-400">{totalItemsSold} টি</p>
           </div>
         </div>
 
@@ -121,8 +121,8 @@ export default function SalesPage() {
             <Receipt className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-[10px] text-zinc-550 font-bold uppercase tracking-wider">মোট মেমো সংখ্যা (Total Invoices)</p>
-            <p className="text-xl font-black text-purple-405">{totalSalesCount} টি</p>
+            <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">মোট মেমো সংখ্যা (Total Invoices)</p>
+            <p className="text-xl font-black text-purple-400">{totalSalesCount} টি</p>
           </div>
         </div>
       </div>
@@ -140,7 +140,7 @@ export default function SalesPage() {
       <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl flex items-center justify-between gap-4">
         {/* Search */}
         <div className="relative w-full sm:max-w-md">
-          <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-550">
+          <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400">
             <Search className="h-4 w-4" />
           </span>
           <input
@@ -148,7 +148,7 @@ export default function SalesPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="ইনভয়েস নং, কাস্টমারের নাম, ফোন বা দোকান দিয়ে সার্চ করুন..."
-            className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/50 text-white placeholder:text-zinc-550 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-xs"
+            className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-zinc-800 bg-zinc-900/50 text-white placeholder:text-zinc-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition text-xs"
           />
         </div>
 
@@ -179,16 +179,16 @@ export default function SalesPage() {
         ) : filteredSales.length === 0 ? (
           /* Empty State */
           <div className="p-12 text-center">
-            <div className="inline-block p-4 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-650 mb-4">
+            <div className="inline-block p-4 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-500 mb-4">
               <ShoppingBag className="h-10 w-10" />
             </div>
-            <h3 className="text-base font-bold text-zinc-355 mb-1">কোনো বিক্রয়ের রেকর্ড নেই</h3>
+            <h3 className="text-base font-bold text-zinc-300 mb-1">কোনো বিক্রয়ের রেকর্ড নেই</h3>
             <p className="text-xs text-zinc-500 max-w-sm mx-auto mb-4">
               এখনো কোনো ফোন বিক্রি রেকর্ড করা হয়নি। উপরে "নতুন বিক্রয়" বাটনে ক্লিক করে প্রথম মেমোটি তৈরি করুন।
             </p>
             <Link
               href="/dashboard/sales/new"
-              className="inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-zinc-800 border border-zinc-700 hover:bg-zinc-750 text-white font-medium text-xs transition duration-200"
+              className="inline-flex items-center gap-2 py-2 px-3 rounded-lg bg-zinc-800 border border-zinc-700 hover:bg-zinc-700 text-white font-medium text-xs transition duration-200"
             >
               <Plus className="h-4 w-4" />
               <span>প্রথম মেমো তৈরি করুন</span>
@@ -197,7 +197,7 @@ export default function SalesPage() {
         ) : (
           <>
             {/* Desktop Table View */}
-            <div className="hidden md:block overflow-x-auto">
+            <div className="hidden xl:block overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm text-zinc-300">
                 <thead className="bg-zinc-900/60 border-b border-zinc-800 text-xs font-bold text-zinc-400 uppercase tracking-wider">
                   <tr>
@@ -221,7 +221,7 @@ export default function SalesPage() {
                       {/* Customer Details */}
                       <td className="px-5 py-4">
                         <div className="font-semibold text-white">{sale.customerName}</div>
-                        <div className="text-[10px] text-zinc-550 flex flex-col">
+                        <div className="text-[10px] text-zinc-400 flex flex-col">
                           <span>ফোন: {sale.customerPhone}</span>
                           {sale.customerShopName && <span>দোকান: {sale.customerShopName}</span>}
                         </div>
@@ -242,7 +242,7 @@ export default function SalesPage() {
                       {/* Sale Date */}
                       <td className="px-5 py-4 text-xs text-zinc-400">
                         <div className="flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-zinc-550" />
+                          <Calendar className="h-3.5 w-3.5 text-zinc-400" />
                           <span>
                             {new Date(sale.saleDate || sale.createdAt).toLocaleDateString('bn-BD', {
                               day: 'numeric',
@@ -276,19 +276,19 @@ export default function SalesPage() {
             </div>
 
             {/* Mobile Cards View */}
-            <div className="block md:hidden divide-y divide-zinc-850 bg-transparent">
+            <div className="block xl:hidden divide-y divide-zinc-800 bg-transparent">
               {filteredSales.map((sale) => (
                 <div key={sale._id} className="p-4 space-y-3 hover:bg-zinc-900/10">
-                  <div className="flex justify-between items-start">
+                  <div className="flex justify-between items-start gap-3">
                     <div>
                       <span className="font-bold text-xs text-indigo-400 block">{sale.invoiceNumber}</span>
                       <h4 className="font-semibold text-white text-sm mt-0.5">{sale.customerName}</h4>
                       {sale.customerShopName && (
-                        <p className="text-[10px] text-zinc-550">দোকান: {sale.customerShopName}</p>
+                        <p className="text-[10px] text-zinc-400">দোকান: {sale.customerShopName}</p>
                       )}
                     </div>
                     
-                    <span className="px-2 py-0.5 rounded text-[10px] font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300">
+                    <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded text-[10px] font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300">
                       {sale.paymentMethod}
                     </span>
                   </div>
@@ -299,7 +299,7 @@ export default function SalesPage() {
                   </div>
 
                   <div className="flex items-center justify-between pt-1 border-t border-zinc-900/60">
-                    <span className="text-[10px] text-zinc-550 flex items-center gap-1">
+                    <span className="text-[10px] text-zinc-400 flex items-center gap-1">
                       <Calendar className="h-3 w-3" />
                       {new Date(sale.saleDate || sale.createdAt).toLocaleDateString('bn-BD', {
                         day: 'numeric',

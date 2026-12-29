@@ -88,7 +88,7 @@ export default function DashboardLayoutClient({ children, user }) {
       </div>
 
       {/* Navigation items */}
-      <nav className="flex-1 space-y-1 px-4 py-2">
+      <nav className="flex-1 min-h-0 overflow-y-auto space-y-1 px-4 py-2">
         {allowedMenuItems.map((item) => {
           const isActive = pathname === item.path;
           const Icon = item.icon;
@@ -157,7 +157,7 @@ export default function DashboardLayoutClient({ children, user }) {
         {/* Main content wrapper */}
         <div className="flex-1 flex flex-col min-w-0 md:pl-64">
           {/* Top Navbar */}
-          <header className="h-16 flex items-center justify-between px-6 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md sticky top-0 z-20">
+          <header className="h-16 flex items-center justify-between px-4 sm:px-6 border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md sticky top-0 z-20">
             <button
                onClick={() => setSidebarOpen(true)}
               className="md:hidden p-2 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 focus:outline-none"
@@ -179,7 +179,7 @@ export default function DashboardLayoutClient({ children, user }) {
           </header>
 
           {/* Content body */}
-          <main className="flex-1 p-6 overflow-y-auto">
+          <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
             {children}
           </main>
         </div>

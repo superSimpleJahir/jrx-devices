@@ -205,16 +205,16 @@ export default function DashboardPage() {
       </div>
 
       {/* Date Range Filter Panel */}
-      <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 rounded-xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Calendar className="h-5 w-5 text-indigo-400 shrink-0" />
           <div>
             <h3 className="text-sm font-semibold text-white">সময়সীমা ফিল্টার</h3>
-            <p className="text-[10px] text-zinc-550">নির্ধারিত সময়ের ড্যাশবোর্ড ডাটা দেখুন</p>
+            <p className="text-[10px] text-zinc-400">নির্ধারিত সময়ের ড্যাশবোর্ড ডাটা দেখুন</p>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full md:w-auto">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full xl:w-auto">
           {/* Preset Select */}
           <select
             value={preset}
@@ -275,20 +275,20 @@ export default function DashboardPage() {
       )}
 
       {/* KPI Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {kpis.map((kpi, index) => {
           const Icon = kpi.icon;
           return (
             <div 
               key={index} 
-              className={`p-5 rounded-2xl border flex items-center justify-between shadow-lg hover:border-zinc-700 transition duration-300 ${kpi.color} ${loading ? 'animate-pulse' : ''}`}
+              className={`p-5 rounded-2xl border flex items-center justify-between gap-3 shadow-lg hover:border-zinc-700 transition duration-300 ${kpi.color} ${loading ? 'animate-pulse' : ''}`}
             >
-              <div className="space-y-1">
+              <div className="space-y-1 min-w-0">
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">{kpi.name}</p>
                 <p className="text-2xl font-black tracking-tight">{kpi.value}</p>
-                <p className="text-[10px] text-zinc-550 truncate max-w-[180px]">{kpi.desc}</p>
+                <p className="text-[10px] text-zinc-400">{kpi.desc}</p>
               </div>
-              <div className={`p-3 rounded-xl ${kpi.iconColor}`}>
+              <div className={`p-3 rounded-xl shrink-0 ${kpi.iconColor}`}>
                 <Icon className="h-6 w-6" />
               </div>
             </div>
@@ -300,14 +300,14 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Sales vs Costs Area Chart (Span 2 Columns) */}
-        <div className="lg:col-span-2 p-6 rounded-2xl border border-zinc-800 bg-zinc-950/30 shadow-lg space-y-6">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-2 min-w-0 p-4 sm:p-6 rounded-2xl border border-zinc-800 bg-zinc-950/30 shadow-lg space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-white">বিক্রয় বনাম খরচ (Revenue vs Cost)</h2>
-              <p className="text-[10px] text-zinc-550">ব্যবসার আয় ও ব্যয়ের ওঠানামার চিত্র</p>
+              <p className="text-[10px] text-zinc-400">ব্যবসার আয় ও ব্যয়ের ওঠানামার চিত্র</p>
             </div>
             
-            <div className="flex gap-4 text-[10px] text-zinc-400 font-semibold bg-zinc-900/60 p-2 rounded-lg border border-zinc-850">
+            <div className="flex self-start sm:self-auto shrink-0 gap-4 text-[10px] text-zinc-400 font-semibold bg-zinc-900/60 p-2 rounded-lg border border-zinc-800">
               <div className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded bg-indigo-500" />
                 <span>বিক্রয় (Sales)</span>
@@ -322,18 +322,18 @@ export default function DashboardPage() {
           <div className="h-[300px] w-full">
             {loading ? (
               <div className="w-full h-full bg-zinc-900/10 border border-zinc-900 rounded-xl animate-pulse flex items-center justify-center">
-                <RefreshCw className="h-5 w-5 animate-spin text-zinc-650" />
+                <RefreshCw className="h-5 w-5 animate-spin text-zinc-500" />
               </div>
             ) : chartData.length === 0 ? (
-              <div className="w-full h-full flex flex-col items-center justify-center text-zinc-550 bg-zinc-900/5 rounded-xl border border-zinc-900 border-dashed">
-                <TrendingDown className="h-8 w-8 text-zinc-750 mb-2" />
+              <div className="w-full h-full flex flex-col items-center justify-center text-zinc-400 bg-zinc-900/5 rounded-xl border border-zinc-900 border-dashed">
+                <TrendingDown className="h-8 w-8 text-zinc-700 mb-2" />
                 <span className="text-xs">এই সময়সীমায় কোনো লেনদেনের ডাটা পাওয়া যায়নি।</span>
               </div>
             ) : isMounted ? (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
                   data={chartData}
-                  margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                  margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
                 >
                   <defs>
                     <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
@@ -396,18 +396,18 @@ export default function DashboardPage() {
         </div>
 
         {/* Expenses Category Breakdown Pie Chart */}
-        <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-950/30 shadow-lg space-y-6">
+        <div className="min-w-0 p-4 sm:p-6 rounded-2xl border border-zinc-800 bg-zinc-950/30 shadow-lg space-y-6">
           <div>
             <h2 className="text-base font-bold text-white">খরচের খাতসমূহ (Expenses Breakdown)</h2>
-            <p className="text-[10px] text-zinc-550">ক্যাটাগরি ভিত্তিক খরচের শতকরা হার</p>
+            <p className="text-[10px] text-zinc-400">ক্যাটাগরি ভিত্তিক খরচের শতকরা হার</p>
           </div>
 
           <div className="h-[250px] w-full flex items-center justify-center">
             {loading ? (
               <div className="w-8 h-8 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin" />
             ) : expensePieData.length === 0 ? (
-              <div className="text-center space-y-2 text-zinc-550">
-                <Wallet className="h-8 w-8 mx-auto text-zinc-750" />
+              <div className="text-center space-y-2 text-zinc-400">
+                <Wallet className="h-8 w-8 mx-auto text-zinc-700" />
                 <p className="text-xs">কোনো খরচের ক্যাটাগরি রেকর্ড নেই</p>
               </div>
             ) : isMounted ? (

@@ -72,7 +72,7 @@ export default function ProductDetailPage({ params }) {
         </div>
 
         {/* Cards Skeleton */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="h-64 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl" />
           <div className="h-64 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl" />
         </div>
@@ -106,16 +106,16 @@ export default function ProductDetailPage({ params }) {
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard/products"
-            className="flex items-center justify-center w-10 h-10 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
+            className="flex items-center justify-center shrink-0 w-10 h-10 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <div>
-            <div className="flex items-center gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <h1 className="text-2xl font-bold text-white tracking-tight">
                 {product.brand} {product.model}
               </h1>
-              <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
+              <span className={`inline-flex shrink-0 whitespace-nowrap items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                 product.status === 'In Stock'
                   ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'
                   : 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
@@ -126,7 +126,7 @@ export default function ProductDetailPage({ params }) {
                 {product.status === 'In Stock' ? 'স্টকে আছে' : 'বিক্রিত (Sold)'}
               </span>
             </div>
-            <p className="text-xs text-zinc-500 mt-1">প্রোডাক্ট আইডি: {product._id}</p>
+            <p className="text-xs text-zinc-500 mt-1 break-all">প্রোডাক্ট আইডি: {product._id}</p>
           </div>
         </div>
 
@@ -134,7 +134,7 @@ export default function ProductDetailPage({ params }) {
         {product.status === 'Sold' && saleInfo && (
           <button
             onClick={handleDownloadInvoice}
-            className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-white font-semibold text-sm transition shadow-sm hover:border-zinc-700 cursor-pointer"
+            className="flex items-center justify-center shrink-0 gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-semibold text-sm transition shadow-sm hover:border-zinc-700 cursor-pointer"
           >
             <Download className="h-4 w-4 text-indigo-400" />
             ইনভয়েস পিডিএফ ডাউনলোড
@@ -143,10 +143,10 @@ export default function ProductDetailPage({ params }) {
       </div>
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Phone Specifications Card */}
-        <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-6">
+        <div className="p-4 sm:p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-6">
           <div className="flex items-center gap-3 border-b border-zinc-900 pb-4">
             <div className="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-400">
               <Smartphone className="h-5 w-5" />
@@ -189,7 +189,7 @@ export default function ProductDetailPage({ params }) {
                   <Hash className="h-3.5 w-3.5 text-zinc-600" />
                   IMEI 1
                 </span>
-                <span className="font-mono font-medium text-zinc-300 bg-zinc-900/60 px-2.5 py-1 rounded border border-zinc-850 text-xs">
+                <span className="font-mono font-medium text-zinc-300 bg-zinc-900/60 px-2.5 py-1 rounded border border-zinc-800 text-xs">
                   {product.imei1}
                 </span>
               </div>
@@ -199,7 +199,7 @@ export default function ProductDetailPage({ params }) {
                     <Hash className="h-3.5 w-3.5 text-zinc-600" />
                     IMEI 2
                   </span>
-                  <span className="font-mono font-medium text-zinc-300 bg-zinc-900/60 px-2.5 py-1 rounded border border-zinc-850 text-xs">
+                  <span className="font-mono font-medium text-zinc-300 bg-zinc-900/60 px-2.5 py-1 rounded border border-zinc-800 text-xs">
                     {product.imei2}
                   </span>
                 </div>
@@ -209,7 +209,7 @@ export default function ProductDetailPage({ params }) {
         </div>
 
         {/* Purchase Information Card */}
-        <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-6">
+        <div className="p-4 sm:p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-6">
           <div className="flex items-center gap-3 border-b border-zinc-900 pb-4">
             <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
               <ShoppingBag className="h-5 w-5" />
@@ -282,7 +282,7 @@ export default function ProductDetailPage({ params }) {
 
         {/* Sales Information Card (Only visible if Sold) */}
         {product.status === 'Sold' && (
-          <div className="col-span-1 md:col-span-2 p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-6">
+          <div className="col-span-1 lg:col-span-2 p-4 sm:p-6 rounded-2xl border border-zinc-800 bg-zinc-950/40 backdrop-blur-xl space-y-6">
             <div className="flex items-center gap-3 border-b border-zinc-900 pb-4">
               <div className="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-400">
                 <FileText className="h-5 w-5" />
@@ -294,7 +294,7 @@ export default function ProductDetailPage({ params }) {
             </div>
 
             {saleInfo ? (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-sm">
                 <div className="space-y-4">
                   <div>
                     <span className="text-xs text-zinc-500 block mb-1">ক্রেতার নাম (Customer)</span>
@@ -319,7 +319,7 @@ export default function ProductDetailPage({ params }) {
                   </div>
                 </div>
 
-                <div className="space-y-4 p-4 rounded-xl bg-zinc-900/40 border border-zinc-850">
+                <div className="space-y-4 p-4 rounded-xl bg-zinc-900/40 border border-zinc-800">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-zinc-500">ইনভয়েস নম্বর:</span>
                     <span className="font-bold text-indigo-400 font-mono text-xs bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">

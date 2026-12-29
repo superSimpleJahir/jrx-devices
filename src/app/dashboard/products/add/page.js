@@ -219,7 +219,7 @@ export default function AddProductPage() {
       )}
 
       {/* Main glassmorphism card */}
-      <div className="relative p-6 md:p-8 rounded-2xl border border-zinc-800/80 bg-zinc-950/40 backdrop-blur-xl shadow-xl">
+      <div className="relative p-4 sm:p-6 md:p-8 rounded-2xl border border-zinc-800/80 bg-zinc-950/40 backdrop-blur-xl shadow-xl">
         <div className="absolute top-0 right-0 -z-10 h-40 w-40 rounded-full bg-indigo-500/5 blur-3xl" />
         
         <form onSubmit={handleSubmit} className="space-y-8">

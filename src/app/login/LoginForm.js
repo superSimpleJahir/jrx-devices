@@ -50,7 +50,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="relative w-full max-w-md p-8 rounded-2xl border border-zinc-800/80 bg-zinc-950/60 backdrop-blur-xl shadow-2xl shadow-indigo-500/10">
+    <div className="relative w-full max-w-md p-6 sm:p-8 rounded-2xl border border-zinc-800/80 bg-zinc-950/60 backdrop-blur-xl shadow-2xl shadow-indigo-500/10">
       {/* Decorative colored glow spheres */}
       <div className="absolute -top-12 -left-12 -z-10 h-32 w-32 rounded-full bg-indigo-600/20 blur-3xl" />
       <div className="absolute -bottom-12 -right-12 -z-10 h-32 w-32 rounded-full bg-purple-600/20 blur-3xl" />
@@ -63,7 +63,7 @@ export default function LoginForm() {
         <h1 className="text-3xl font-extrabold tracking-tight text-white">
           JRX <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Devices</span>
         </h1>
-        <p className="text-sm text-zinc-400 mt-2">ফোন সেলস ইআরপি ও অর্ডার ম্যানেজমেন্ট সিস্টেম</p>
+        <p className="text-sm text-center text-zinc-400 mt-2">ফোন সেলস ইআরপি ও অর্ডার ম্যানেজমেন্ট সিস্টেম</p>
       </div>
 
       {/* Error alert banner */}
