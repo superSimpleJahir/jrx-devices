@@ -11,6 +11,7 @@ import {
   LogOut, 
   Menu, 
   X,
+  KeyRound,
   User as UserIcon
 } from 'lucide-react';
 
@@ -39,6 +40,7 @@ export default function DashboardLayoutClient({ children, user }) {
     { name: 'Inventory', icon: Smartphone, path: '/dashboard/products' },
     { name: 'Sales Manager', icon: Receipt, path: '/dashboard/sales' },
     { name: 'Expense Tracker', icon: TrendingDown, path: '/dashboard/expenses' },
+    { name: 'Change Password', icon: KeyRound, path: '/dashboard/change-password' },
   ];
 
   const allowedMenuItems = menuItems.filter((item) => {
