@@ -2,6 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import { useUser } from './DashboardLayoutClient';
+import {
+  AreaChartSkeleton,
+  DashboardSkeleton,
+  KpiValueSkeleton,
+  PieChartSkeleton,
+  PieLegendSkeleton,
+  ProductsSkeleton
+} from '@/components/skeletons';
 import { 
   Smartphone, 
   TrendingUp, 
@@ -37,6 +45,8 @@ export default function DashboardPage() {
   const [chartData, setChartData] = useState([]);
   const [expensePieData, setExpensePieData] = useState([]);
   const [loading, setLoading] = useState(true);
+  // True until the first response: the page would otherwise show 0 everywhere
+  const [initialLoading, setInitialLoading] = useState(true);
   const [error, setError] = useState('');
 
   // Date states
@@ -116,6 +126,7 @@ export default function DashboardPage() {
       setError(err.message || 'সার্ভার ত্রুটি। আবার চেষ্টা করুন।');
     } finally {
       setLoading(false);
+      setInitialLoading(false);
     }
   };
 
@@ -142,15 +153,11 @@ export default function DashboardPage() {
   };
 
   if (!user || user.role === 'sales-staff') {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="flex items-center gap-2 text-zinc-400">
-          <RefreshCw className="h-5 w-5 animate-spin" />
-          <span>অনুমতি যাচাই করা হচ্ছে...</span>
-        </div>
-      </div>
-    );
+    // The layout is redirecting them to the inventory page
+    return <ProductsSkeleton />;
   }
+
+  if (initialLoading) return <DashboardSkeleton />;
 
   const kpis = [
     {
@@ -281,11 +288,15 @@ export default function DashboardPage() {
           return (
             <div 
               key={index} 
-              className={`p-5 rounded-2xl border flex items-center justify-between gap-3 shadow-lg hover:border-zinc-700 transition duration-300 ${kpi.color} ${loading ? 'animate-pulse' : ''}`}
+              className={`p-5 rounded-2xl border flex items-center justify-between gap-3 shadow-lg hover:border-zinc-700 transition duration-300 ${kpi.color}`}
             >
               <div className="space-y-1 min-w-0">
                 <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">{kpi.name}</p>
-                <p className="text-2xl font-black tracking-tight">{kpi.value}</p>
+                {loading ? (
+                  <KpiValueSkeleton />
+                ) : (
+                  <p className="text-2xl font-black tracking-tight">{kpi.value}</p>
+                )}
                 <p className="text-[10px] text-zinc-400">{kpi.desc}</p>
               </div>
               <div className={`p-3 rounded-xl shrink-0 ${kpi.iconColor}`}>
@@ -321,9 +332,7 @@ export default function DashboardPage() {
 
           <div className="h-[300px] w-full">
             {loading ? (
-              <div className="w-full h-full bg-zinc-900/10 border border-zinc-900 rounded-xl animate-pulse flex items-center justify-center">
-                <RefreshCw className="h-5 w-5 animate-spin text-zinc-500" />
-              </div>
+              <AreaChartSkeleton />
             ) : chartData.length === 0 ? (
               <div className="w-full h-full flex flex-col items-center justify-center text-zinc-400 bg-zinc-900/5 rounded-xl border border-zinc-900 border-dashed">
                 <TrendingDown className="h-8 w-8 text-zinc-700 mb-2" />
@@ -404,7 +413,7 @@ export default function DashboardPage() {
 
           <div className="h-[250px] w-full flex items-center justify-center">
             {loading ? (
-              <div className="w-8 h-8 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin" />
+              <PieChartSkeleton />
             ) : expensePieData.length === 0 ? (
               <div className="text-center space-y-2 text-zinc-400">
                 <Wallet className="h-8 w-8 mx-auto text-zinc-700" />
@@ -458,7 +467,7 @@ export default function DashboardPage() {
           </div>
           
           {/* Details mini list */}
-          {expensePieData.length > 0 && (
+          {loading ? <PieLegendSkeleton /> : expensePieData.length > 0 && (
             <div className="grid grid-cols-2 gap-2 text-[10px] text-zinc-400 border-t border-zinc-900 pt-4">
               {expensePieData.map((item, i) => {
                 const translations = {

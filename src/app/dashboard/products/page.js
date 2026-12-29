@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useUser } from '../DashboardLayoutClient';
+import { ProductsSkeleton, ProductsTableSkeleton } from '@/components/skeletons';
 import { 
   Search, 
   Plus, 
@@ -23,6 +24,8 @@ export default function ProductsDirectoryPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
   const [loading, setLoading] = useState(true);
+  // True until the first response: the page would otherwise show 0 everywhere
+  const [initialLoading, setInitialLoading] = useState(true);
   const [error, setError] = useState('');
 
   // Fetch products from API
@@ -51,6 +54,7 @@ export default function ProductsDirectoryPage() {
       setError(err.message || 'সার্ভার ত্রুটি। আবার চেষ্টা করুন।');
     } finally {
       setLoading(false);
+      setInitialLoading(false);
     }
   }, [search, statusFilter]);
 
@@ -62,6 +66,8 @@ export default function ProductsDirectoryPage() {
 
     return () => clearTimeout(delayDebounceFn);
   }, [search, statusFilter, fetchProducts]);
+
+  if (initialLoading) return <ProductsSkeleton />;
 
   return (
     <div className="space-y-6 pb-12 animate-fade-in">
@@ -179,17 +185,7 @@ export default function ProductsDirectoryPage() {
       {/* Table view & Card view container */}
       <div className="rounded-xl border border-zinc-800 bg-zinc-950/20 overflow-hidden">
         {loading ? (
-          /* Loading skeletons */
-          <div className="p-6 space-y-4">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="flex flex-col md:flex-row items-center gap-4 justify-between animate-pulse">
-                <div className="w-full md:w-1/4 h-5 bg-zinc-800 rounded" />
-                <div className="w-full md:w-1/4 h-5 bg-zinc-800 rounded" />
-                <div className="w-full md:w-1/6 h-5 bg-zinc-800 rounded" />
-                <div className="w-full md:w-1/8 h-8 bg-zinc-800 rounded-lg" />
-              </div>
-            ))}
-          </div>
+          <ProductsTableSkeleton />
         ) : products.length === 0 ? (
           /* Empty state */
           <div className="p-12 text-center">

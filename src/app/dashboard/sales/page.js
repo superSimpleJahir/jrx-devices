@@ -15,10 +15,13 @@ import {
   ShoppingBag
 } from 'lucide-react';
 import { generateInvoicePDF } from '@/lib/invoiceHelper';
+import { SalesSkeleton, SalesTableSkeleton } from '@/components/skeletons';
 
 export default function SalesPage() {
   const [sales, setSales] = useState([]);
   const [loading, setLoading] = useState(true);
+  // True until the first response: the page would otherwise show 0 everywhere
+  const [initialLoading, setInitialLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -43,6 +46,7 @@ export default function SalesPage() {
       setError(err.message || 'সার্ভার ত্রুটি। আবার চেষ্টা করুন।');
     } finally {
       setLoading(false);
+      setInitialLoading(false);
     }
   };
 
@@ -70,6 +74,8 @@ export default function SalesPage() {
       (sale.customerShopName && sale.customerShopName.toLowerCase().includes(query))
     );
   });
+
+  if (initialLoading) return <SalesSkeleton />;
 
   return (
     <div className="space-y-6 pb-12 animate-fade-in">
@@ -165,17 +171,7 @@ export default function SalesPage() {
       {/* Sales Directory Table */}
       <div className="rounded-xl border border-zinc-800 bg-zinc-950/20 overflow-hidden">
         {loading ? (
-          /* Skeletons */
-          <div className="p-6 space-y-4">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="flex items-center justify-between gap-4 animate-pulse">
-                <div className="w-1/4 h-5 bg-zinc-800 rounded" />
-                <div className="w-1/3 h-5 bg-zinc-800 rounded" />
-                <div className="w-1/6 h-5 bg-zinc-800 rounded" />
-                <div className="w-1/12 h-8 bg-zinc-800 rounded-lg" />
-              </div>
-            ))}
-          </div>
+          <SalesTableSkeleton />
         ) : filteredSales.length === 0 ? (
           /* Empty State */
           <div className="p-12 text-center">

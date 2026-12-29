@@ -3,6 +3,7 @@
 import { use, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useUser } from '../../DashboardLayoutClient';
+import { ProductDetailSkeleton } from '@/components/skeletons';
 import { 
   ArrowLeft, 
   Smartphone, 
@@ -59,26 +60,7 @@ export default function ProductDetailPage({ params }) {
     alert('ইনভয়েস পিডিএফ ডাউনলোড করার ফিচারটি Day 4 এ সেলস মডিউলের সাথে পুরোপুরি যুক্ত করা হবে।');
   };
 
-  if (loading) {
-    return (
-      <div className="space-y-6 max-w-5xl mx-auto pb-12 animate-pulse">
-        {/* Header Skeleton */}
-        <div className="flex items-center gap-4">
-          <div className="w-10 h-10 bg-zinc-800 rounded-lg" />
-          <div className="space-y-2">
-            <div className="w-48 h-6 bg-zinc-800 rounded" />
-            <div className="w-32 h-4 bg-zinc-900 rounded" />
-          </div>
-        </div>
-
-        {/* Cards Skeleton */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="h-64 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl" />
-          <div className="h-64 bg-zinc-900/40 border border-zinc-800/80 rounded-2xl" />
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <ProductDetailSkeleton />;
 
   if (error || !product) {
     return (

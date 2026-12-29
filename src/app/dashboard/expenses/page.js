@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { ExpensesSkeleton, ExpensesTableSkeleton } from '@/components/skeletons';
 import { 
   TrendingDown, 
   Plus, 
@@ -19,6 +20,8 @@ import {
 export default function ExpensesPage() {
   const [expenses, setExpenses] = useState([]);
   const [loading, setLoading] = useState(true);
+  // True until the first response: the page would otherwise show 0 everywhere
+  const [initialLoading, setInitialLoading] = useState(true);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
@@ -55,6 +58,7 @@ export default function ExpensesPage() {
       setError(err.message || 'সার্ভার ত্রুটি। আবার চেষ্টা করুন।');
     } finally {
       setLoading(false);
+      setInitialLoading(false);
     }
   };
 
@@ -174,6 +178,8 @@ export default function ExpensesPage() {
         return 'bg-zinc-500/10 border-zinc-500/20 text-zinc-400';
     }
   };
+
+  if (initialLoading) return <ExpensesSkeleton />;
 
   return (
     <div className="space-y-6 pb-12 animate-fade-in">
@@ -354,16 +360,7 @@ export default function ExpensesPage() {
           {/* Table Container */}
           <div className="rounded-xl border border-zinc-800 bg-zinc-950/20 overflow-hidden">
             {loading ? (
-              /* Loading Skeletons */
-              <div className="p-6 space-y-4">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="flex items-center justify-between gap-4 animate-pulse">
-                    <div className="w-1/3 h-5 bg-zinc-800 rounded" />
-                    <div className="w-1/5 h-5 bg-zinc-800 rounded" />
-                    <div className="w-1/8 h-7 bg-zinc-800 rounded-lg" />
-                  </div>
-                ))}
-              </div>
+              <ExpensesTableSkeleton />
             ) : filteredExpenses.length === 0 ? (
               /* Empty State */
               <div className="p-12 text-center">
