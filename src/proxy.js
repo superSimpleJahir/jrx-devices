@@ -1,44 +1,40 @@
 import { NextResponse } from 'next/server';
+import jwt from 'jsonwebtoken';
+
+// Must apply the same check as the dashboard layout. If the two disagree about
+// a token, /login and /dashboard redirect to each other forever.
+function isValidToken(token) {
+  if (!token) return false;
+  try {
+    jwt.verify(token, process.env.JWT_SECRET);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function proxy(request) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get('token')?.value;
+  const isTokenValid = isValidToken(token);
 
-  let isTokenValid = false;
-  if (token) {
-    try {
-      const parts = token.split('.');
-      if (parts.length === 3) {
-        // Base64 decode payload to check token expiration safely on Next.js Edge Runtime
-        const payload = JSON.parse(atob(parts[1]));
-        const now = Math.floor(Date.now() / 1000);
-        
-        if (payload.exp && payload.exp > now) {
-          isTokenValid = true;
-        }
-      }
-    } catch (e) {
-      isTokenValid = false;
-    }
+  let response;
+  if (pathname.startsWith('/dashboard') && !isTokenValid) {
+    // Redirect to login if token is missing, expired or has a bad signature
+    response = NextResponse.redirect(new URL('/login', request.url));
+  } else if (pathname === '/login' && isTokenValid) {
+    // Already logged in, no need to show the login page
+    response = NextResponse.redirect(new URL('/dashboard', request.url));
+  } else {
+    response = NextResponse.next();
   }
 
-  // Route Guard for Dashboard
-  if (pathname.startsWith('/dashboard')) {
-    if (!isTokenValid) {
-      const loginUrl = new URL('/login', request.url);
-      // Redirect to login if token is missing or expired
-      return NextResponse.redirect(loginUrl);
-    }
+  // Drop a stale token so the browser stops sending it
+  if (token && !isTokenValid) {
+    response.cookies.delete('token');
   }
 
-  // Redirect to dashboard if logged in and trying to view login page
-  if (pathname === '/login') {
-    if (isTokenValid) {
-      return NextResponse.redirect(new URL('/dashboard', request.url));
-    }
-  }
-
-  return NextResponse.next();
+  return response;
 }
 
 // Specify matcher to intercept only dashboard and login paths
